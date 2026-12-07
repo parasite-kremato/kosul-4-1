@@ -7,6 +7,11 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-
+        <Label Content="Авторизация" HorizontalAlignment="Center" Margin="0,42,0,0" VerticalAlignment="Top" FontSize="20" FontWeight="Bold"/>
+        <Label x:Name="имя" Content="Логин" HorizontalAlignment="Left" Margin="50,106,0,0" VerticalAlignment="Top" FontSize="14"/>
+        <Label x:Name="пароль" Content="Пароль" HorizontalAlignment="Left" Margin="50,197,0,0" VerticalAlignment="Top" FontSize="14"/>
+        <TextBox x:Name="name" HorizontalAlignment="Left" Margin="50,140,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261" Height="36"/>
+        <PasswordBox x:Name="password" HorizontalAlignment="Left" Margin="50,231,0,0" VerticalAlignment="Top" Width="261" Height="39"/>
+        <Button x:Name="login" Content="Войти" HorizontalAlignment="Left" Margin="50,294,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.543,0.553" Height="42" Width="261"/>
     </Grid>
 </Window>
