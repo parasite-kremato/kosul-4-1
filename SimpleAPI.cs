@@ -37,8 +37,19 @@ insert or ignore into products values (1, 'Ромашка', 'Хлаб'), (2, 'В
                     Console.WriteLine(json);
                     
                     byte[] b = Encoding.UTF8.GetBytes(json);
+                    ctx.Response.ContentType = "application/json";
+                    ctx.Response.OutputStream.Write(b, 0, b.Length);
+                    ctx.Response.Close();
                 }
             });
+        }
+        static string Q(string tableName)
+        {
+            var rows = new List<Dictionary<string, object>>();
+            using (var c = new SqliteConnection("Data Source=add.db"))
+            {
+
+            }
         }
     }
 }
