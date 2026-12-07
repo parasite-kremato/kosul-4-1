@@ -20,5 +20,28 @@ namespace kosul_4_1
         {
             InitializeComponent();
         }
+
+        private void login(object sender, RoutedEventArgs e)
+        {
+            string login = name.Text;
+            string pass = password.Password;
+
+            if (login == "admin" && pass == "123123")
+            {
+                Window1 adminWindow = new ("admin");
+                adminWindow.Show();
+                this.Close();
+            }
+            else if (login == "user" && pass == "123123")
+            {
+                Window1 userWindow = new ("user");
+                userWindow.Show();
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Неверный логин или пароль");
+            }
+        }
     }
 }
