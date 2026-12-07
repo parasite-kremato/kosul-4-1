@@ -1,0 +1,29 @@
+﻿using Microsoft.Data.Sqlite;
+using System.Collections.Generic;
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+namespace kosul_4_1
+{
+    public static class SimpleAPI
+    {
+        public static void Start()
+        {
+            using (var c = new SqliteConnection("Data Source=app.db"))
+            {
+                c.Open();
+                var cmd = c.CreateCommand();
+                cmd.CommandText = @"
+create table if not exists users (id integer, login text, role text);
+create table if not exists products (id integer, seller text, name text);
+insert or ignore into users values (1, 'admin', 'admin'), (2, 'user', 'user');
+insert or ignore into products values (1, 'Ромашка', 'Хлаб'), (2, 'Вектор', 'Мука');";
+                cmd.ExecuteNonQuery();
+            }
+
+            
+        }
+    }
+}
