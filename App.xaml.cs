@@ -13,7 +13,7 @@ namespace kosul_4_1
         {
             base.OnStartup(e);
 
-            SimpleAPI.Start();
+            SimAPI.Start();
         }
     }
 
