@@ -7,6 +7,10 @@
         mc:Ignorable="d"
         Title="Админ-панель" Height="450" Width="800">
     <Grid>
-        
+        <Label Content="Управление пользователями" HorizontalAlignment="Center" Margin="0,43,0,0" VerticalAlignment="Top" FontSize="20" FontWeight="Bold"/>
+        <DataGrid x:Name="upravlenie" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="38,93,38,217"/>
+        <Button x:Name="perexod" Content="Перейти к продукции" HorizontalAlignment="Left" Margin="561,262,0,0" VerticalAlignment="Top" Height="42" Width="152"/>
+        <Button x:Name="dataGridUsers" Content="Разблокировать" HorizontalAlignment="Left" Margin="38,262,0,0" VerticalAlignment="Top" Height="42" Width="152" Click="btnUnblock_Click"/>
+
     </Grid>
 </Window>

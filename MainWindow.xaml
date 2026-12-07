@@ -13,7 +13,5 @@
         <TextBox x:Name="name" HorizontalAlignment="Left" Margin="50,140,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="261" Height="36"/>
         <PasswordBox x:Name="password" HorizontalAlignment="Left" Margin="50,231,0,0" VerticalAlignment="Top" Width="261" Height="39"/>
         <Button x:Name="login" Content="Войти" HorizontalAlignment="Left" Margin="50,294,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.543,0.553" Height="42" Width="261"/>
-        <Label x:Name="имя_Копировать" Content="Введите капчу" HorizontalAlignment="Left" Margin="521,106,0,0" VerticalAlignment="Top" FontSize="14"/>
-        <TextBox x:Name="vvod" HorizontalAlignment="Left" Margin="452,140,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="258" Height="36"/>
     </Grid>
 </Window>

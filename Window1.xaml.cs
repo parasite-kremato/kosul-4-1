@@ -1,25 +1,53 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace kosul_4_1
 {
-    /// <summary>
-    /// Логика взаимодействия для Window1.xaml
-    /// </summary>
     public partial class Window1 : Window
     {
+        // Список пользователей (наша "база")
+        private List<User> usersList = new List<User>
+        {
+            new User { Id = 1, Логин = "admin", Роль = "admin", Заблокирован = 0 },
+            new User { Id = 2, Логин = "user", Роль = "user", Заблокирован = 0 }
+        };
+
         public Window1()
         {
             InitializeComponent();
+            upravlenie.ItemsSource = usersList;
         }
+
+        public Window1(string role) : this()
+        {
+            if (role != "admin")
+            {
+                perexod.Visibility = Visibility.Collapsed;
+                dataGridUsers.Visibility = Visibility.Collapsed;
+            }
+        }
+        private void btnUnblock_Click(object sender, RoutedEventArgs e)
+        {
+            User selected = upravlenie.SelectedItem as User;
+
+            if (selected != null)
+            {
+                selected.Заблокирован = 0; 
+                upravlenie.Items.Refresh();
+                MessageBox.Show("Пользователь разблокирован!");
+            }
+            else
+            {
+                MessageBox.Show("Выберите пользователя в таблице!");
+            }
+        }
+    }
+
+    public class User
+    {
+        public int Id { get; set; } 
+        public string Логин { get; set; }
+        public string Роль { get; set; }
+        public int Заблокирован { get; set; }
     }
 }

@@ -21,7 +21,7 @@ namespace kosul_4_1
             InitializeComponent();
         }
 
-        private void login(object sender, RoutedEventArgs e)
+        private void Login(object sender, RoutedEventArgs e)
         {
             string login = name.Text;
             string pass = password.Password;
