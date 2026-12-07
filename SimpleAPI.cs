@@ -23,7 +23,22 @@ insert or ignore into products values (1, 'Ромашка', 'Хлаб'), (2, 'В
                 cmd.ExecuteNonQuery();
             }
 
-            
+            var listener = new HttpListener();
+            listener.Prefixes.Add("http://localhost/8080/");
+            listener.Start();
+
+            Task.Run(() =>
+            {
+                while (true)
+                {
+                    var ctx = listener.GetContext();
+                    string p = ctx.Request.Url.AbsolutePath;
+                    string json = p == "/users" ? Q("users") : p == "/products" ? Q("products") : "{\"message\":\"API работает\"}";
+                    Console.WriteLine(json);
+                    
+                    byte[] b = Encoding.UTF8.GetBytes(json);
+                }
+            });
         }
     }
 }
