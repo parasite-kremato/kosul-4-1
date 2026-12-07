@@ -1,0 +1,15 @@
+﻿<Window x:Class="test_4_1IS.Window2"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Продукция" Height="500" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="63*"/>
+            <ColumnDefinition Width="737*"/>
+        </Grid.ColumnDefinitions>
+        <Label Content="Список продукции" HorizontalAlignment="Left" Margin="249,20,0,0" VerticalAlignment="Top" FontSize="18" FontWeight="Bold" Grid.Column="1"/>
+        <DataGrid x:Name="dataGridTrips" HorizontalAlignment="Left" Margin="7,60,0,0" VerticalAlignment="Top" Width="650" Height="250" Grid.Column="1"/>
+        <Button Content="Назад" HorizontalAlignment="Left" Margin="7,340,0,0" VerticalAlignment="Top" Width="200" Height="40" Click="btnBack_Click" Grid.Column="1"/>
+        <Grid Grid.ColumnSpan="2"/>
+    </Grid>
+</Window>
